@@ -1,0 +1,94 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Book;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
+
+class AdminBookController extends Controller
+{
+    public function index()
+    {
+        $books = Book::latest()->paginate(10);
+        return view('admin.books.index', compact('books'));
+    }
+
+    public function create()
+    {
+        return view('admin.books.create');
+    }
+
+    public function store(Request $request)
+    {
+        $request->validate([
+            'title' => 'required',
+            'author' => 'required',
+            'description' => 'required',
+            'cropped_cover' => 'required' // Make it mandatory as requested
+        ]);
+
+        $data = $request->except(['cover', 'cropped_cover']);
+
+        if ($request->filled('cropped_cover')) {
+            $image_64 = $request->cropped_cover; // expect data:image/png;base64,xxxx
+            $extension = explode('/', explode(':', substr($image_64, 0, strpos($image_64, ';')))[1])[1];
+            $replace = substr($image_64, 0, strpos($image_64, ',')+1);
+            $image = str_replace($replace, '', $image_64);
+            $image = str_replace(' ', '+', $image);
+            $imageName = 'books/' . time() . '.' . $extension;
+            Storage::disk('public')->put($imageName, base64_decode($image));
+            $data['cover'] = '/storage/' . $imageName;
+        }
+
+        Book::create($data);
+
+        return redirect()->route('admin.books.index')->with('success', 'Buku berhasil ditambahkan.');
+    }
+
+    public function edit(Book $book)
+    {
+        return view('admin.books.edit', compact('book'));
+    }
+
+    public function update(Request $request, Book $book)
+    {
+        $request->validate([
+            'title' => 'required',
+            'author' => 'required',
+            'description' => 'required',
+        ]);
+
+        $data = $request->except(['cover', 'cropped_cover']);
+
+        if ($request->filled('cropped_cover')) {
+            // Delete old cover
+            if ($book->cover) {
+                Storage::disk('public')->delete(str_replace('/storage/', '', $book->cover));
+            }
+
+            $image_64 = $request->cropped_cover;
+            $extension = explode('/', explode(':', substr($image_64, 0, strpos($image_64, ';')))[1])[1];
+            $replace = substr($image_64, 0, strpos($image_64, ',')+1);
+            $image = str_replace($replace, '', $image_64);
+            $image = str_replace(' ', '+', $image);
+            $imageName = 'books/' . time() . '.' . $extension;
+            Storage::disk('public')->put($imageName, base64_decode($image));
+            $data['cover'] = '/storage/' . $imageName;
+        }
+
+        $book->update($data);
+
+        return redirect()->route('admin.books.index')->with('success', 'Buku berhasil diperbarui.');
+    }
+
+    public function destroy(Book $book)
+    {
+        if ($book->cover) {
+            Storage::disk('public')->delete(str_replace('/storage/', '', $book->cover));
+        }
+        $book->delete();
+
+        return redirect()->route('admin.books.index')->with('success', 'Buku berhasil dihapus.');
+    }
+}
