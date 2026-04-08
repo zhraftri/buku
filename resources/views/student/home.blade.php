@@ -1,15 +1,39 @@
 <x-app-layout>
-    <!-- Short Header -->
-    <div class="bg-indigo-50 border-b border-indigo-100">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-            <div class="flex items-center justify-between">
-                <div>
-                    <h1 class="text-2xl font-bold text-gray-900">Halo, {{ auth()->user()->name ?? 'Siswa' }}</h1>
-                    <p class="text-sm text-gray-600 mt-1">
-                        <span class="font-medium text-[var(--app-primary)]">NISN:</span> {{ auth()->user()->nisn ?? '-' }} &bull;
-                        <span class="font-medium text-[var(--app-primary)]">Kelas:</span> {{ auth()->user()->kelas ?? '-' }} &bull;
-                        <span class="font-medium text-[var(--app-primary)]">Jurusan:</span> {{ auth()->user()->jurusan ?? '-' }}
+    <!-- Search Hero Section -->
+    <div class="relative bg-white overflow-hidden border-b border-slate-100">
+        <div class="absolute inset-0 bg-gradient-to-br from-indigo-50/50 via-white to-white pointer-events-none"></div>
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+            <div class="text-center space-y-8">
+                <div class="space-y-4">
+                    <h1 class="text-4xl sm:text-5xl font-black text-slate-900 tracking-tight">
+                        Cari Buku <span class="text-[var(--app-primary)]">Favoritmu</span>
+                    </h1>
+                    <p class="text-slate-500 font-medium text-lg max-w-2xl mx-auto">
+                        Akses ribuan koleksi buku perpustakaan secara digital dengan satu kali klik.
                     </p>
+                </div>
+
+                <div class="max-w-3xl mx-auto">
+                    <form action="{{ route('student.katalog') }}" method="GET" class="relative group">
+                        <div class="absolute inset-y-0 left-0 pl-6 flex items-center pointer-events-none">
+                            <svg class="h-6 w-6 text-slate-400 group-focus-within:text-[var(--app-primary)] transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                        </div>
+                        <input type="text" name="q" 
+                            class="block w-full pl-16 pr-32 py-5 sm:py-6 bg-white border-2 border-slate-100 rounded-[2rem] text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-4 focus:ring-indigo-500/10 focus:border-[var(--app-primary)] transition-all shadow-xl shadow-indigo-100/50 text-lg sm:text-xl font-semibold"
+                            placeholder="Cari judul buku, penulis, atau kategori...">
+                        <button type="submit" class="absolute right-3 top-1/2 -translate-y-1/2 bg-[var(--app-primary)] hover:bg-indigo-700 text-white px-6 sm:px-8 py-3 sm:py-4 rounded-[1.5rem] font-bold text-sm sm:text-base transition-all transform active:scale-95 shadow-lg shadow-indigo-200 hidden xs:block">
+                            Cari Sekarang
+                        </button>
+                    </form>
+                    
+                    <div class="mt-6 flex flex-wrap justify-center gap-3">
+                        <span class="text-xs font-bold text-slate-400 uppercase tracking-widest py-2 px-1">Populer:</span>
+                        @foreach($categories->take(4) as $cat)
+                            <a href="{{ route('student.katalog', ['category' => $cat->slug]) }}" class="px-4 py-2 bg-indigo-50 hover:bg-[var(--app-primary)] hover:text-white text-[var(--app-primary)] text-xs font-bold rounded-full transition-all border border-indigo-100">
+                                {{ $cat->name }}
+                            </a>
+                        @endforeach
+                    </div>
                 </div>
             </div>
         </div>

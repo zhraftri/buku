@@ -1,0 +1,81 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Loan;
+use Carbon\Carbon;
+use Illuminate\Http\Request;
+
+class AdminLoanController extends Controller
+{
+    public function index(Request $request)
+    {
+        $status = $request->get('status', 'all');
+        
+        $query = Loan::with(['user', 'book'])->latest();
+        
+        if ($status !== 'all') {
+            $query->where('status', $status);
+        }
+        
+        $loans = $query->paginate(10)->withQueryString();
+
+        return view('admin.loans.index', compact('loans', 'status'));
+    }
+
+    public function approve(Loan $loan)
+    {
+        if ($loan->status !== 'pending_return') {
+            return back()->with('error', 'Peminjaman ini tidak dalam status menunggu pengembalian.');
+        }
+
+        $returnedDate = Carbon::today();
+        $dueDate = Carbon::parse($loan->due_date)->startOfDay();
+        $lateDays = $returnedDate->gt($dueDate) ? $dueDate->diffInDays($returnedDate) : 0;
+        $fine = $lateDays * 1000;
+
+        $loan->update([
+            'returned_date' => $returnedDate->toDateString(),
+            'fine' => $fine,
+            'status' => 'returned',
+        ]);
+
+        $loan->book()->increment('stock');
+
+        $message = $fine > 0
+            ? 'Pengembalian disetujui. Denda Rp ' . number_format($fine, 0, ',', '.') . ' telah dicatat.'
+            : 'Pengembalian disetujui. Buku telah kembali ke stok.';
+
+        return back()->with('success', $message);
+    }
+
+    public function reject(Loan $loan)
+    {
+        if ($loan->status !== 'pending_return') {
+            return back()->with('error', 'Peminjaman ini tidak dalam status menunggu pengembalian.');
+        }
+
+        $loan->update([
+            'status' => 'borrowed',
+        ]);
+
+        return back()->with('success', 'Permintaan pengembalian ditolak. Status kembali menjadi sedang dipinjam.');
+    }
+
+    public function revert(Loan $loan)
+    {
+        if ($loan->status !== 'returned') {
+            return back()->with('error', 'Hanya peminjaman yang sudah dikembalikan yang bisa dibatalkan.');
+        }
+
+        $loan->update([
+            'returned_date' => null,
+            'fine' => 0,
+            'status' => 'pending_return',
+        ]);
+
+        $loan->book()->decrement('stock');
+
+        return back()->with('success', 'Pengembalian dibatalkan. Status kembali menjadi menunggu persetujuan.');
+    }
+}

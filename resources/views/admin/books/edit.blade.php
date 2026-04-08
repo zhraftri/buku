@@ -28,6 +28,31 @@
                         </div>
 
                         <div>
+                            <label class="block text-sm font-medium mb-1" for="publisher">Penerbit</label>
+                            <input id="publisher" class="form-input w-full px-3 py-2 border border-slate-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500" type="text" name="publisher" value="{{ old('publisher', $book->publisher) }}" />
+                            @error('publisher')<div class="text-xs mt-1 text-rose-500">{{ $message }}</div>@enderror
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium mb-1" for="isbn">ISBN</label>
+                                <input id="isbn" class="form-input w-full px-3 py-2 border border-slate-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500" type="text" name="isbn" value="{{ old('isbn', $book->isbn) }}" />
+                                @error('isbn')<div class="text-xs mt-1 text-rose-500">{{ $message }}</div>@enderror
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-1" for="pages">Jumlah Halaman</label>
+                                <input id="pages" class="form-input w-full px-3 py-2 border border-slate-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500" type="number" name="pages" value="{{ old('pages', $book->pages) }}" />
+                                @error('pages')<div class="text-xs mt-1 text-rose-500">{{ $message }}</div>@enderror
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium mb-1" for="stock">Stok (Jumlah Tersedia) <span class="text-rose-500">*</span></label>
+                            <input id="stock" class="form-input w-full px-3 py-2 border rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 @error('stock') border-rose-500 @else border-slate-300 @enderror" type="number" name="stock" value="{{ old('stock', $book->stock) }}" min="0" required />
+                            @error('stock')<div class="text-xs mt-1 text-rose-500">{{ $message }}</div>@enderror
+                        </div>
+
+                        <div>
                             <label class="block text-sm font-medium mb-1" for="category_id">Kategori</label>
                             <select id="category_id" name="category_id" class="form-select w-full px-3 py-2 border rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 @error('category_id') border-rose-500 @else border-slate-300 @enderror">
                                 <option value="">Umum</option>

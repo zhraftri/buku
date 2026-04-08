@@ -26,8 +26,12 @@ class AdminBookController extends Controller
         $request->validate([
             'title' => 'required',
             'author' => 'required',
+            'publisher' => 'nullable|string|max:255',
+            'isbn' => 'nullable|string|max:20',
+            'pages' => 'nullable|integer|min:1',
             'description' => 'required',
             'category_id' => 'nullable|exists:categories,id',
+            'stock' => 'required|integer|min:0',
             'cropped_cover' => 'required' // Make it mandatory as requested
         ]);
 
@@ -60,8 +64,12 @@ class AdminBookController extends Controller
         $request->validate([
             'title' => 'required',
             'author' => 'required',
+            'publisher' => 'nullable|string|max:255',
+            'isbn' => 'nullable|string|max:20',
+            'pages' => 'nullable|integer|min:1',
             'description' => 'required',
             'category_id' => 'nullable|exists:categories,id',
+            'stock' => 'required|integer|min:0',
         ]);
 
         $data = $request->except(['cover', 'cropped_cover']);

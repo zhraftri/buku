@@ -100,11 +100,20 @@
         <h3 class="font-extrabold text-slate-800 text-sm line-clamp-2 leading-tight mb-1 group-hover:text-[var(--app-primary)] transition-colors">
             {{ $book->title }}
         </h3>
-        <p class="text-[11px] text-slate-500 font-medium mb-3 truncate">{{ $book->author }}</p>
+        <p class="text-[11px] text-slate-500 font-medium mb-4 truncate">{{ $book->author }}</p>
 
-        <a href="{{ route('book.show', $book->slug ?? $book->id) }}" class="w-full bg-[var(--app-primary)] hover:bg-indigo-700 text-white py-2 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all shadow-lg shadow-indigo-100 flex items-center justify-center gap-2">
-            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"></path></svg>
-            Pinjam Buku
-        </a>
+        <!-- Action Shortcuts -->
+        <div class="flex items-center gap-2 mt-auto">
+            <button title="Tambah ke Favorit" class="flex-shrink-0 flex items-center justify-center w-10 h-10 rounded-xl border border-rose-100 bg-rose-50/30 text-rose-500 hover:bg-rose-500 hover:text-white transition-all transform active:scale-90 group/fav">
+                <svg class="w-5 h-5 fill-none group-hover/fav:fill-current" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path></svg>
+            </button>
+            <button title="Tambah ke List Bacaan" class="flex-shrink-0 flex items-center justify-center w-10 h-10 rounded-xl border border-indigo-100 bg-indigo-50/30 text-[var(--app-primary)] hover:bg-[var(--app-primary)] hover:text-white transition-all transform active:scale-90 group/list">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+            </button>
+            <a href="{{ route('book.show', $book->slug ?? $book->id) }}" class="flex-grow flex items-center justify-center gap-2 py-2.5 rounded-xl bg-[var(--app-primary)] text-white text-[10px] font-black uppercase tracking-widest hover:bg-indigo-700 transition-all transform active:scale-95 shadow-lg shadow-indigo-100">
+                <span>Pinjam</span>
+                {{-- <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg> --}}
+            </a>
+        </div>
     </div>
 </div>

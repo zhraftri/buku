@@ -12,8 +12,9 @@ class StudentController extends Controller
     {
         $popularBooks = Book::with('category')->orderBy('views', 'desc')->take(4)->get();
         $collectionBooks = Book::with('category')->latest()->take(6)->get(); // Some generic collection
+        $categories = Category::orderBy('name')->get();
         
-        return view('student.home', compact('popularBooks', 'collectionBooks'));
+        return view('student.home', compact('popularBooks', 'collectionBooks', 'categories'));
     }
 
     public function katalog()

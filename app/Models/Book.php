@@ -5,9 +5,25 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 
-#[Fillable(['title', 'slug', 'category_id', 'author', 'cover', 'description', 'stock', 'rating', 'reviews_count', 'views'])]
+#[Fillable(['title', 'slug', 'category_id', 'author', 'publisher', 'isbn', 'pages', 'cover', 'description', 'stock', 'rating', 'reviews_count', 'views'])]
 class Book extends Model
 {
+    public static function booted()
+    {
+        static::saving(function ($book) {
+            if ($book->isDirty('title')) {
+                $slug = \Illuminate\Support\Str::slug($book->title);
+                
+                // Keep the slug unique if needed (optional but good)
+                $count = static::where('slug', 'like', $slug . '%')
+                    ->where('id', '!=', $book->id)
+                    ->count();
+                
+                $book->slug = $count ? "{$slug}-{$count}" : $slug;
+            }
+        });
+    }
+
     public function category()
     {
         return $this->belongsTo(Category::class);

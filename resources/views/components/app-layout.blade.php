@@ -12,6 +12,13 @@
     <!-- Cropper.js -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.1/cropper.min.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.1/cropper.min.js"></script>
+
+    <!-- Alpine.js -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <style>
+        [x-cloak] { display: none !important; }
+        body { font-family: 'Inter', sans-serif; }
+    </style>
 </head>
 <body class="antialiased bg-[var(--app-bg)] text-[var(--app-text)] flex min-h-screen">
     <!-- Sidebar -->
@@ -35,13 +42,13 @@
                 <svg class="w-5 h-5 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
                 Katalog Buku
             </a>
-            <a href="{{ route('student.borrow') }}" class="flex items-center gap-3 px-4 py-3.5 rounded-2xl text-sm font-semibold transition-all duration-200 {{ request()->routeIs('student.borrow') ? 'bg-indigo-50 text-[var(--app-primary)]' : 'text-slate-500 hover:bg-slate-50 hover:text-[var(--app-primary)]' }}">
-                <svg class="w-5 h-5 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6M4 7a2 2 0 012-2h12a2 2 0 012 2v10a2 2 0 01-2 2H6a2 2 0 01-2-2V7z"></path></svg>
-                Pinjam Buku
-            </a>
             <a href="{{ route('student.loans') }}" class="flex items-center gap-3 px-4 py-3.5 rounded-2xl text-sm font-semibold transition-all duration-200 {{ request()->routeIs('student.loans') ? 'bg-indigo-50 text-[var(--app-primary)]' : 'text-slate-500 hover:bg-slate-50 hover:text-[var(--app-primary)]' }}">
                 <svg class="w-5 h-5 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h10M7 12h10M7 17h6M5 5h14a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2z"></path></svg>
                 Peminjaman Saya
+            </a>
+            <a href="{{ route('student.profile') }}" class="flex items-center gap-3 px-4 py-3.5 rounded-2xl text-sm font-semibold transition-all duration-200 {{ request()->routeIs('student.profile') ? 'bg-indigo-50 text-[var(--app-primary)]' : 'text-slate-500 hover:bg-slate-50 hover:text-[var(--app-primary)]' }}">
+                <svg class="w-5 h-5 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
+                Profil Saya
             </a>
             
             @if(auth()->check() && auth()->user()->role === 'admin')
@@ -62,19 +69,27 @@
                 <svg class="w-5 h-5 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"></path></svg>
                 Kelola Kategori
             </a>
+            <a href="{{ route('admin.loans.pending') }}" class="flex items-center gap-3 px-4 py-3.5 rounded-2xl text-sm font-semibold transition-all duration-200 {{ request()->routeIs('admin.loans.*') ? 'bg-indigo-50 text-[var(--app-primary)]' : 'text-slate-500 hover:bg-slate-50 hover:text-[var(--app-primary)]' }}">
+                <svg class="w-5 h-5 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path></svg>
+                Kelola Peminjaman
+            </a>
             @endif
         </div>
         
         <div class="p-5 border-t border-slate-100 bg-slate-50/50">
-            <div class="flex items-center gap-3 mb-4">
-                <div class="w-12 h-12 rounded-2xl bg-[var(--app-primary)] text-white flex items-center justify-center font-bold text-xl shadow-sm">
-                    {{ substr(auth()->user()->name ?? 'U', 0, 1) }}
-                </div>
+            <a href="{{ route('student.profile') }}" class="flex items-center gap-3 mb-4 group block active:scale-95 transition-transform">
+                @if(auth()->user()->avatar)
+                    <img src="{{ auth()->user()->avatar }}" class="w-12 h-12 rounded-2xl object-cover shadow-sm border-2 border-white group-hover:border-indigo-100 transition-colors">
+                @else
+                    <div class="w-12 h-12 rounded-2xl bg-[var(--app-primary)] text-white flex items-center justify-center font-bold text-xl shadow-sm group-hover:bg-indigo-700 transition-colors">
+                        {{ substr(auth()->user()->name ?? 'U', 0, 1) }}
+                    </div>
+                @endif
                 <div class="overflow-hidden flex-1">
-                    <div class="font-bold text-sm truncate text-slate-800">{{ auth()->user()->name ?? 'User' }}</div>
+                    <div class="font-bold text-sm truncate text-slate-800 group-hover:text-indigo-600 transition-colors">{{ auth()->user()->name ?? 'User' }}</div>
                     <div class="text-xs text-slate-500 capitalize font-medium">{{ auth()->user()->role ?? '' }}</div>
                 </div>
-            </div>
+            </a>
             <form method="POST" action="{{ route('logout') }}">
                 @csrf
                 <button type="submit" class="w-full bg-white hover:bg-rose-50 hover:text-rose-600 px-4 py-2.5 rounded-xl text-sm font-bold transition-all border border-slate-200 hover:border-rose-200 text-slate-600">Keluar</button>

@@ -71,7 +71,9 @@
                                 <div>
                                     <div class="font-semibold text-slate-700">Status</div>
                                     <div>
-                                        @if($lateDays > 0)
+                                        @if($loan->status === 'pending_return')
+                                            <span class="text-amber-600 font-semibold italic">Menunggu Verifikasi</span>
+                                        @elseif($lateDays > 0)
                                             <span class="text-rose-600 font-semibold">Terlambat {{ $lateDays }} hari</span>
                                         @else
                                             <span class="text-emerald-600 font-semibold">Sisa {{ $daysLeft }} hari</span>
@@ -84,12 +86,23 @@
                                 </div>
                             </div>
 
-                            <form method="POST" action="{{ route('student.loans.return', $loan) }}" class="lg:ml-auto">
-                                @csrf
-                                <button type="submit" class="inline-flex items-center justify-center px-5 py-2.5 rounded-2xl bg-[var(--app-primary)] text-white text-xs font-bold uppercase tracking-widest hover:bg-indigo-700 transition">
-                                    Kembalikan
-                                </button>
-                            </form>
+                            @if($loan->status === 'pending_return')
+                                <div class="lg:ml-auto">
+                                    <span class="inline-flex items-center justify-center px-5 py-2.5 rounded-2xl bg-amber-50 text-amber-600 border border-amber-100 text-xs font-bold uppercase tracking-widest gap-2">
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-4 h-4">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                                        </svg>
+                                        Menunggu Verifikasi
+                                    </span>
+                                </div>
+                            @else
+                                <form method="POST" action="{{ route('student.loans.return', $loan) }}" class="lg:ml-auto">
+                                    @csrf
+                                    <button type="submit" class="inline-flex items-center justify-center px-5 py-2.5 rounded-2xl bg-[var(--app-primary)] text-white text-xs font-bold uppercase tracking-widest hover:bg-indigo-700 transition">
+                                        Kembalikan
+                                    </button>
+                                </form>
+                            @endif
                         </div>
                     @endforeach
                 </div>

@@ -33,6 +33,9 @@
                                     <div class="font-semibold text-left">Penulis</div>
                                 </th>
                                 <th class="px-2 first:pl-5 last:pr-5 py-3 whitespace-nowrap">
+                                    <div class="font-semibold text-center">Stok</div>
+                                </th>
+                                <th class="px-2 first:pl-5 last:pr-5 py-3 whitespace-nowrap">
                                     <div class="font-semibold text-center">Aksi</div>
                                 </th>
                             </tr>
@@ -56,6 +59,9 @@
                                     <div class="text-left text-slate-500">{{ $book->author }}</div>
                                 </td>
                                 <td class="px-2 first:pl-5 last:pr-5 py-3 whitespace-nowrap">
+                                    <div class="text-center font-bold {{ $book->stock > 0 ? 'text-emerald-500' : 'text-rose-500' }}">{{ $book->stock }}</div>
+                                </td>
+                                <td class="px-2 first:pl-5 last:pr-5 py-3 whitespace-nowrap">
                                     <div class="flex justify-center items-center space-x-2">
                                         <a href="{{ route('admin.books.edit', $book) }}" class="text-indigo-500 hover:text-indigo-600 rounded bg-indigo-50 px-2 py-1">Edit</a>
                                         <form action="{{ route('admin.books.destroy', $book) }}" method="POST" onsubmit="return confirm('Apakah Anda yakin ingin menghapus buku ini?');" class="inline-block">
@@ -69,7 +75,7 @@
                             @endforeach
                             @if($books->isEmpty())
                                 <tr>
-                                    <td colspan="3" class="px-2 py-6 text-center text-slate-500">Belum ada buku tersedia.</td>
+                                    <td colspan="4" class="px-2 py-6 text-center text-slate-500">Belum ada buku tersedia.</td>
                                 </tr>
                             @endif
                         </tbody>

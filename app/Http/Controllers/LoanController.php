@@ -10,39 +10,23 @@ use Illuminate\Http\Request;
 
 class LoanController extends Controller
 {
-    public function create(Request $request)
+
+    public function checkout(Book $book)
     {
-        $categories = Category::orderBy('name')->get();
-        $categorySlug = $request->get('category');
-        $search = trim((string) $request->get('q', ''));
-        $sort = $request->get('sort', 'available');
-
-        $booksQuery = Book::with('category');
-
-        if ($categorySlug) {
-            $booksQuery->whereHas('category', function ($query) use ($categorySlug) {
-                $query->where('slug', $categorySlug);
-            });
+        if (($book->stock ?? 0) <= 0) {
+            return back()->with('error', 'Stok buku habis.');
         }
 
-        if ($search !== '') {
-            $booksQuery->where(function ($query) use ($search) {
-                $query->where('title', 'like', '%' . $search . '%')
-                    ->orWhere('author', 'like', '%' . $search . '%');
-            });
+        $existingLoan = Loan::where('user_id', auth()->id())
+            ->where('book_id', $book->id)
+            ->whereNull('returned_date')
+            ->first();
+
+        if ($existingLoan) {
+            return redirect()->route('student.loans')->with('error', 'Buku ini masih kamu pinjam.');
         }
 
-        if ($sort === 'latest') {
-            $booksQuery->latest();
-        } elseif ($sort === 'az') {
-            $booksQuery->orderBy('title');
-        } else {
-            $booksQuery->orderByDesc('stock')->orderBy('title');
-        }
-
-        $books = $booksQuery->get();
-
-        return view('student.borrow', compact('books', 'categories', 'categorySlug', 'search', 'sort'));
+        return view('student.checkout', compact('book'));
     }
 
     public function index()
@@ -105,27 +89,14 @@ class LoanController extends Controller
             abort(403);
         }
 
-        if ($loan->returned_date) {
-            return back()->with('error', 'Buku ini sudah dikembalikan.');
+        if ($loan->returned_date || $loan->status === 'pending_return') {
+            return back()->with('error', 'Buku ini sudah dikembalikan atau sedang menunggu verifikasi.');
         }
 
-        $returnedDate = Carbon::today();
-        $dueDate = Carbon::parse($loan->due_date)->startOfDay();
-        $lateDays = $returnedDate->gt($dueDate) ? $dueDate->diffInDays($returnedDate) : 0;
-        $fine = $lateDays * 1000;
-
         $loan->update([
-            'returned_date' => $returnedDate->toDateString(),
-            'fine' => $fine,
-            'status' => 'returned',
+            'status' => 'pending_return',
         ]);
 
-        $loan->book()->increment('stock');
-
-        $message = $fine > 0
-            ? 'Buku berhasil dikembalikan. Denda Rp ' . number_format($fine, 0, ',', '.') . '.'
-            : 'Buku berhasil dikembalikan. Terima kasih!';
-
-        return redirect()->route('student.loans')->with('success', $message);
+        return redirect()->route('student.loans')->with('success', 'Permintaan pengembalian berhasil dikirim. Silakan serahkan buku ke admin untuk verifikasi.');
     }
 }
