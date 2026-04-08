@@ -19,6 +19,6 @@ class StudentMiddleware
             return $next($request);
         }
 
-        return redirect()->route('landing')->with('error', 'Halaman ini hanya untuk pengguna terdaftar.');
+        return redirect()->back()->with('error', 'Halaman ini hanya untuk pengguna terdaftar.');
     }
 }

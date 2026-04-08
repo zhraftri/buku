@@ -2,7 +2,7 @@
     <div class="px-4 sm:px-6 lg:px-8 py-8 w-full max-w-9xl mx-auto">
         <div class="sm:flex sm:justify-between sm:items-center mb-8">
             <div class="mb-4 sm:mb-0">
-                <h1 class="text-2xl md:text-3xl text-gray-800 font-bold">Kelola Buku 📚</h1>
+                <h1 class="text-2xl md:text-3xl text-gray-800 font-bold">Kelola Buku</h1>
             </div>
             <div class="grid grid-flow-col sm:auto-cols-max justify-start sm:justify-end gap-2">
                 <a href="{{ route('admin.books.create') }}" class="btn bg-indigo-500 hover:bg-indigo-600 text-white rounded px-4 py-2 flex items-center">

@@ -28,6 +28,19 @@
                         </div>
 
                         <div>
+                            <label class="block text-sm font-medium mb-1" for="category_id">Kategori</label>
+                            <select id="category_id" name="category_id" class="form-select w-full px-3 py-2 border rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 @error('category_id') border-rose-500 @else border-slate-300 @enderror">
+                                <option value="">Umum</option>
+                                @foreach ($categories as $category)
+                                    <option value="{{ $category->id }}" {{ old('category_id', $book->category_id) == $category->id ? 'selected' : '' }}>
+                                        {{ $category->name }}
+                                    </option>
+                                @endforeach
+                            </select>
+                            @error('category_id')<div class="text-xs mt-1 text-rose-500">{{ $message }}</div>@enderror
+                        </div>
+
+                        <div>
                             <label class="block text-sm font-medium mb-1" for="cover">Cover Buku (Kosongkan jika tidak ingin mengubah)</label>
                             @if($book->cover)
                                 <div id="current-cover-container" class="mb-2">
@@ -77,7 +90,7 @@
                             </button>
                             <button type="button" id="btn-crop" 
                                 style="cursor: pointer !important; pointer-events: all !important;"
-                                class="inline-flex justify-center rounded-lg border border-transparent shadow-sm px-5 py-2 bg-[#4f46e5] text-sm font-bold text-white hover:bg-indigo-700 focus:outline-none transition-all transform active:scale-95">
+                                class="inline-flex justify-center rounded-lg border border-transparent shadow-sm px-5 py-2 bg-[var(--app-primary)] text-sm font-bold text-white hover:bg-indigo-700 focus:outline-none transition-all transform active:scale-95">
                                 Potong & Simpan
                             </button>
                         </div>

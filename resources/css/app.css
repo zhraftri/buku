@@ -9,3 +9,26 @@
     --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
 }
+
+@layer base {
+    :root {
+        --app-bg: #f8fafc;
+        --app-surface: #ffffff;
+        --app-surface-muted: #f1f5f9;
+        --app-text: #0f172a;
+        --app-muted: #64748b;
+        --app-border: #e2e8f0;
+        --app-primary: #4f46e5;
+        --app-primary-50: #eef2ff;
+        --app-primary-100: #e0e7ff;
+        --app-primary-10: rgba(79, 70, 229, 0.1);
+        --app-accent: #f59e0b;
+        --app-font-body: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+        --app-font-display: 'Fraunces', 'Space Grotesk', ui-serif, serif;
+    }
+
+    body {
+        background-color: var(--app-bg);
+        color: var(--app-text);
+    }
+}

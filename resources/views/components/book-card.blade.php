@@ -59,7 +59,7 @@
 
 <div class="flex flex-col h-full group transition-all duration-300">
     <a href="{{ route('book.show', $book->slug ?? $book->id) }}" class="group block mb-6 py-8 rounded-t-lg bg-gray-100">
-        <div class="book-wrapper mx-auto w-[130px] h-[190px] sm:w-[150px] sm:h-[215px] md:w-[170px] md:h-[245px]">
+        <div class="book-wrapper mx-auto w-[115px] h-[170px] sm:w-[130px] sm:h-[190px] md:w-[145px] md:h-[215px]">
             <div class="book-3d relative w-full h-full rounded-l-[3px] rounded-r-lg shadow-lg">
                 <div class="book-back"></div>
                 <div class="book-pages"></div>
@@ -91,31 +91,20 @@
     <!-- Book Info Section -->
     <div class="flex flex-col flex-grow mt-auto">
         <div class="flex justify-between items-start mb-2">
-            <span class="text-[10px] font-black uppercase tracking-widest text-[#4f46e5] bg-indigo-50 px-2 py-0.5 rounded">{{ $book->category ?? 'Umum' }}</span>
+            <span class="text-[10px] font-black uppercase tracking-widest text-[var(--app-primary)] bg-indigo-50 px-2 py-0.5 rounded">{{ $book->category?->name ?? 'Umum' }}</span>
             <span class="text-[10px] font-bold {{ $book->stock > 0 ? 'text-green-600' : 'text-rose-600' }}">
                 ● {{ $book->stock > 0 ? 'Tersedia' : 'Habis' }}
             </span>
         </div>
 
-        <h3 class="font-extrabold text-slate-800 text-sm line-clamp-2 leading-tight mb-1 group-hover:text-[#4f46e5] transition-colors">
+        <h3 class="font-extrabold text-slate-800 text-sm line-clamp-2 leading-tight mb-1 group-hover:text-[var(--app-primary)] transition-colors">
             {{ $book->title }}
         </h3>
         <p class="text-[11px] text-slate-500 font-medium mb-3 truncate">{{ $book->author }}</p>
 
-        <div class="flex items-center gap-1 mb-4">
-            <div class="flex text-yellow-400">
-                @for($i = 1; $i <= 5; $i++)
-                    <svg class="w-3 h-3 {{ $i <= floor($book->rating ?? 0) ? 'fill-current' : 'text-slate-200 fill-current' }}" viewBox="0 0 20 20">
-                        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-                    </svg>
-                @endfor
-            </div>
-            <span class="text-slate-400 text-[10px] font-bold">({{ $book->reviews_count ?? 0 }})</span>
-        </div>
-
-        <button class="w-full bg-[#4f46e5] hover:bg-indigo-700 text-white py-2 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all shadow-lg shadow-indigo-100 flex items-center justify-center gap-2">
+        <a href="{{ route('book.show', $book->slug ?? $book->id) }}" class="w-full bg-[var(--app-primary)] hover:bg-indigo-700 text-white py-2 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all shadow-lg shadow-indigo-100 flex items-center justify-center gap-2">
             <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"></path></svg>
             Pinjam Buku
-        </button>
+        </a>
     </div>
 </div>

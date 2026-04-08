@@ -11,7 +11,7 @@
         <div id="step-selection" class="p-8 md:p-10">
             <div class="text-center mb-8">
                 <div class="inline-flex items-center justify-center p-3 bg-indigo-50 rounded-2xl mb-4">
-                    <svg class="w-8 h-8 text-[#4f46e5]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 11c0 3.517-1.009 6.799-2.753 9.571m-4.04-3.654A9.959 9.959 0 014.5 12c0-5.523 4.477-10 10-10s10 4.477 10 10a9.959 9.959 0 01-3.207 7.417m-5.071-4.654a4.5 4.5 0 11-4.5-4.5M15 11h.01"></path></svg>
+                    <svg class="w-8 h-8 text-[var(--app-primary)]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 11c0 3.517-1.009 6.799-2.753 9.571m-4.04-3.654A9.959 9.959 0 014.5 12c0-5.523 4.477-10 10-10s10 4.477 10 10a9.959 9.959 0 01-3.207 7.417m-5.071-4.654a4.5 4.5 0 11-4.5-4.5M15 11h.01"></path></svg>
                 </div>
                 <h3 class="text-2xl font-bold text-gray-900">Selamat Datang</h3>
                 <p class="text-gray-500 text-sm">Masuk untuk mengakses perpustakaan digital kami.</p>
@@ -71,9 +71,9 @@
                     <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1 px-1">Password</label>
                     <input type="password" name="password" required class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all placeholder-gray-400" placeholder="••••••••">
                 </div>
-                <button type="submit" class="w-full bg-[#4f46e5] text-white font-bold py-3.5 px-4 rounded-xl hover:bg-indigo-700 transition-all shadow-lg shadow-indigo-600/30 transform active:scale-95 mt-2">Masuk Sekarang</button>
+                <button type="submit" class="w-full bg-[var(--app-primary)] text-white font-bold py-3.5 px-4 rounded-xl hover:bg-indigo-700 transition-all shadow-lg shadow-indigo-600/30 transform active:scale-95 mt-2">Masuk Sekarang</button>
             </form>
-            <p class="text-sm text-center text-gray-500 mt-8">Belum punya akun? <a href="{{ route('register') }}" class="text-[#4f46e5] font-bold hover:underline">Daftar Akun Baru</a></p>
+            <p class="text-sm text-center text-gray-500 mt-8">Belum punya akun? <a href="{{ route('register') }}" class="text-[var(--app-primary)] font-bold hover:underline">Daftar Akun Baru</a></p>
         </div>
 
         <!-- Step 2: Login Form (Admin) -->

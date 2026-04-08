@@ -1,7 +1,7 @@
 <x-app-layout>
     <div class="px-4 sm:px-6 lg:px-8 py-8 w-full max-w-9xl mx-auto">
         <div class="mb-8">
-            <h1 class="text-2xl md:text-3xl text-slate-800 font-bold">{{ isset($category) ? 'Edit Kategori' : 'Tambah Kategori' }} ✨</h1>
+            <h1 class="text-2xl md:text-3xl text-slate-800 font-bold">{{ isset($category) ? 'Edit Kategori' : 'Tambah Kategori' }}</h1>
         </div>
 
         <div class="bg-white p-6 shadow-lg rounded-sm border border-slate-200 lg:w-1/2">

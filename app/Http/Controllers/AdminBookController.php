@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Book;
+use App\Models\Category;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 
@@ -16,7 +17,8 @@ class AdminBookController extends Controller
 
     public function create()
     {
-        return view('admin.books.create');
+        $categories = Category::orderBy('name')->get();
+        return view('admin.books.create', compact('categories'));
     }
 
     public function store(Request $request)
@@ -25,6 +27,7 @@ class AdminBookController extends Controller
             'title' => 'required',
             'author' => 'required',
             'description' => 'required',
+            'category_id' => 'nullable|exists:categories,id',
             'cropped_cover' => 'required' // Make it mandatory as requested
         ]);
 
@@ -48,7 +51,8 @@ class AdminBookController extends Controller
 
     public function edit(Book $book)
     {
-        return view('admin.books.edit', compact('book'));
+        $categories = Category::orderBy('name')->get();
+        return view('admin.books.edit', compact('book', 'categories'));
     }
 
     public function update(Request $request, Book $book)
@@ -57,6 +61,7 @@ class AdminBookController extends Controller
             'title' => 'required',
             'author' => 'required',
             'description' => 'required',
+            'category_id' => 'nullable|exists:categories,id',
         ]);
 
         $data = $request->except(['cover', 'cropped_cover']);
