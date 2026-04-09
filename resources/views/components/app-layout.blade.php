@@ -28,10 +28,10 @@
                 <div class="bg-[var(--app-primary)] p-2 text-white rounded-xl shadow-sm">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
                 </div>
-                E-Pustaka
+                SIPUSDA
             </span>
         </div>
-        
+
         <div class="flex-grow py-8 px-4 space-y-2 overflow-y-auto">
             <div class="px-4 text-xs font-bold text-slate-400 uppercase tracking-widest mb-3">Menu Utama</div>
             <a href="{{ route('student.home') }}" class="flex items-center gap-3 px-4 py-3.5 rounded-2xl text-sm font-semibold transition-all duration-200 {{ request()->routeIs('student.home') ? 'bg-indigo-50 text-[var(--app-primary)]' : 'text-slate-500 hover:bg-slate-50 hover:text-[var(--app-primary)]' }}">
@@ -50,7 +50,7 @@
                 <svg class="w-5 h-5 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
                 Profil Saya
             </a>
-            
+
             @if(auth()->check() && auth()->user()->role === 'admin')
             <div class="px-4 text-xs font-bold text-slate-400 uppercase tracking-widest mb-3 mt-8 pt-6 border-t border-slate-100">Menu Admin</div>
             <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-3 px-4 py-3.5 rounded-2xl text-sm font-semibold transition-all duration-200 {{ request()->routeIs('admin.dashboard') ? 'bg-indigo-50 text-[var(--app-primary)]' : 'text-slate-500 hover:bg-slate-50 hover:text-[var(--app-primary)]' }}">
@@ -75,7 +75,7 @@
             </a>
             @endif
         </div>
-        
+
         <div class="p-5 border-t border-slate-100 bg-slate-50/50">
             <a href="{{ route('student.profile') }}" class="flex items-center gap-3 mb-4 group block active:scale-95 transition-transform">
                 @if(auth()->user()->avatar)
@@ -96,29 +96,29 @@
             </form>
         </div>
     </aside>
-    
+
     <!-- Mobile header -->
     <div class="md:hidden bg-white border-b border-slate-100 text-slate-800 p-4 flex justify-between items-center fixed w-full z-50 shadow-sm">
         <span class="font-bold text-lg tracking-tight flex items-center gap-2">
             <div class="bg-[var(--app-primary)] p-1.5 text-white rounded-lg">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
             </div>
-            E-Pustaka
+            SIPUSDA
         </span>
         <button class="text-slate-500 hover:bg-slate-50 p-2 rounded-lg transition-colors">
             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
         </button>
     </div>
-    
+
     <!-- Main content area -->
     <div class="flex-grow w-full flex flex-col md:pt-0 pt-16 h-screen overflow-y-auto bg-[var(--app-bg)] relative">
         <main class="flex-grow w-full">
             {{ $slot }}
         </main>
-        
+
         <footer class="bg-white border-t border-gray-200 py-8">
             <div class="max-w-7xl mx-auto px-4 text-center text-gray-500 text-sm">
-                &copy; {{ date('Y') }} E-Pustaka by Reyno. All rights reserved.
+                &copy; {{ date('Y') }} SIPUSDA. All rights reserved.
             </div>
         </footer>
     </div>

@@ -48,6 +48,9 @@ Route::middleware(['auth'])->group(function () {
         Route::resource('categories', AdminCategoryController::class);
         
         // Loan Management
+        Route::get('/loans', [AdminLoanController::class, 'index'])->name('loans.index');
+        Route::get('/loans/create', [AdminLoanController::class, 'create'])->name('loans.create');
+        Route::post('/loans', [AdminLoanController::class, 'store'])->name('loans.store');
         Route::get('/loans/pending', [AdminLoanController::class, 'index'])->name('loans.pending');
         Route::post('/loans/{loan}/approve', [AdminLoanController::class, 'approve'])->name('loans.approve');
         Route::post('/loans/{loan}/reject', [AdminLoanController::class, 'reject'])->name('loans.reject');

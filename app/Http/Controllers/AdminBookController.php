@@ -9,10 +9,43 @@ use Illuminate\Support\Facades\Storage;
 
 class AdminBookController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $books = Book::latest()->paginate(10);
-        return view('admin.books.index', compact('books'));
+        $query = Book::with('category')->latest();
+
+        if ($request->filled('search')) {
+            $search = $request->get('search');
+            $query->where(function($q) use ($search) {
+                $q->where('title', 'like', "%{$search}%")
+                  ->orWhere('author', 'like', "%{$search}%")
+                  ->orWhere('isbn', 'like', "%{$search}%")
+                  ->orWhereHas('category', function($cq) use ($search) {
+                      $cq->where('name', 'like', "%{$search}%");
+                  });
+            });
+        }
+
+        if ($request->filled('category_id')) {
+            $query->where('category_id', $request->category_id);
+        }
+
+        if ($request->filled('availability')) {
+            if ($request->availability === 'available') {
+                $query->where('stock', '>', 0);
+            } elseif ($request->availability === 'out_of_stock') {
+                $query->where('stock', 0);
+            }
+        }
+
+        $books = $query->paginate(10);
+        $categories = Category::orderBy('name')->get();
+
+        return view('admin.books.index', compact('books', 'categories', 'request'));
+    }
+
+    public function show(Book $book)
+    {
+        return view('admin.books.show', compact('book'));
     }
 
     public function create()

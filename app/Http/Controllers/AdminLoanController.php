@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Models\Loan;
+use App\Models\User;
+use App\Models\Book;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 
@@ -21,6 +23,41 @@ class AdminLoanController extends Controller
         $loans = $query->paginate(10)->withQueryString();
 
         return view('admin.loans.index', compact('loans', 'status'));
+    }
+
+    public function create()
+    {
+        $students = User::where('role', 'siswa')->orderBy('name')->get();
+        $books = Book::where('stock', '>', 0)->orderBy('title')->get();
+        return view('admin.loans.create', compact('students', 'books'));
+    }
+
+    public function store(Request $request)
+    {
+        $request->validate([
+            'user_id' => 'required|exists:users,id',
+            'book_id' => 'required|exists:books,id',
+            'borrow_date' => 'required|date',
+            'due_date' => 'required|date|after_or_equal:borrow_date',
+        ]);
+
+        $book = Book::findOrFail($request->book_id);
+        
+        if ($book->stock <= 0) {
+            return back()->with('error', 'Stok buku ini sudah habis.');
+        }
+
+        Loan::create([
+            'user_id' => $request->user_id,
+            'book_id' => $request->book_id,
+            'borrow_date' => $request->borrow_date,
+            'due_date' => $request->due_date,
+            'status' => 'borrowed',
+        ]);
+
+        $book->decrement('stock');
+
+        return redirect()->route('admin.loans.index')->with('success', 'Peminjaman berhasil dicatat.');
     }
 
     public function approve(Loan $loan)

@@ -3,11 +3,24 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Attributes\Fillable;
-
-#[Fillable(['title', 'slug', 'category_id', 'author', 'publisher', 'isbn', 'pages', 'cover', 'description', 'stock', 'rating', 'reviews_count', 'views'])]
 class Book extends Model
 {
+    protected $fillable = [
+        'title',
+        'slug',
+        'category_id',
+        'author',
+        'publisher',
+        'isbn',
+        'pages',
+        'cover',
+        'description',
+        'stock',
+        'rating',
+        'reviews_count',
+        'views',
+    ];
+
     public static function booted()
     {
         static::saving(function ($book) {
