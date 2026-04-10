@@ -155,6 +155,7 @@
                                     <th class="px-8 py-5 text-[11px] font-black uppercase tracking-[0.2em] text-slate-400">Peminjam</th>
                                     <th class="px-8 py-5 text-[11px] font-black uppercase tracking-[0.2em] text-slate-400">Buku</th>
                                     <th class="px-8 py-5 text-[11px] font-black uppercase tracking-[0.2em] text-slate-400 text-center">Durasi</th>
+                                    <th class="px-8 py-5 text-[11px] font-black uppercase tracking-[0.2em] text-slate-400 text-center">Denda</th>
                                     <th class="px-8 py-5 text-[11px] font-black uppercase tracking-[0.2em] text-slate-400 text-right">Status</th>
                                 </tr>
                             </thead>
@@ -163,12 +164,16 @@
                                 <tr class="hover:bg-slate-50/50 transition-all duration-200 group">
                                     <td class="px-8 py-5">
                                         <div class="flex items-center gap-4">
-                                            <div class="w-10 h-10 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-black text-sm border-2 border-white shadow-sm transition-transform group-hover:rotate-6">
-                                                {{ substr($loan->user->name, 0, 1) }}
+                                            <div class="w-10 h-10 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center overflow-hidden border-2 border-white shadow-sm">
+                                                @if($loan->user->avatar)
+                                                    <img src="{{ asset($loan->user->avatar) }}" class="w-full h-full object-cover">
+                                                @else
+                                                    <span class="font-black text-sm">{{ substr($loan->user->name, 0, 1) }}</span>
+                                                @endif
                                             </div>
                                             <div>
                                                 <div class="text-sm font-black text-slate-800 group-hover:text-indigo-600 transition-colors">{{ $loan->user->name }}</div>
-                                                <div class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">{{ $loan->user->nisn ?? 'STUDENT' }}</div>
+                                                <div class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">{{ $loan->user->nisn ?? 'STUDENT' }} • {{ $loan->user->kelas ?? '-' }} {{ $loan->user->jurusan ?? '' }}</div>
                                             </div>
                                         </div>
                                     </td>
@@ -199,21 +204,25 @@
                                             </div>
                                         </div>
                                     </td>
+                                    <td class="px-8 py-5 text-center">
+                                        @if($loan->fine > 0)
+                                            <div class="text-xs font-black text-rose-500 bg-rose-50 px-2.5 py-1 rounded-lg border border-rose-100 italic">Rp {{ number_format($loan->fine, 0, ',', '.') }}</div>
+                                        @else
+                                            <div class="text-xs font-bold text-slate-300 italic">Rp 0</div>
+                                        @endif
+                                    </td>
                                     <td class="px-8 py-5 text-right">
                                         @if($loan->status === 'borrowed')
-                                            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 text-[10px] font-black uppercase tracking-wider rounded-xl bg-amber-50 text-amber-600 border border-amber-100 shadow-sm shadow-amber-50/50">
-                                                <span class="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse"></span>
+                                            <span class="inline-flex items-center px-3 py-1.5 text-[10px] font-black uppercase tracking-wider rounded-xl bg-amber-50 text-amber-600 border border-amber-100 shadow-sm shadow-amber-50/50">
                                                 Dipinjam
                                             </span>
                                         @elseif($loan->status === 'pending_return')
-                                            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 text-[10px] font-black uppercase tracking-wider rounded-xl bg-indigo-50 text-indigo-600 border border-indigo-100 shadow-sm shadow-indigo-50/50">
-                                                <span class="w-1.5 h-1.5 rounded-full bg-indigo-500"></span>
-                                                Proses Kembali
+                                            <span class="inline-flex items-center px-3 py-1.5 text-[10px] font-black uppercase tracking-wider rounded-xl bg-indigo-50 text-indigo-600 border border-indigo-100 shadow-sm shadow-indigo-50/50">
+                                                Verifikasi
                                             </span>
                                         @else
-                                            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 text-[10px] font-black uppercase tracking-wider rounded-xl bg-emerald-50 text-emerald-600 border border-emerald-100 shadow-sm shadow-emerald-50/50">
-                                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-                                                Kembali
+                                            <span class="inline-flex items-center px-3 py-1.5 text-[10px] font-black uppercase tracking-wider rounded-xl bg-emerald-50 text-emerald-600 border border-emerald-100 shadow-sm shadow-emerald-50/50">
+                                                Dikembalikan
                                             </span>
                                         @endif
                                     </td>

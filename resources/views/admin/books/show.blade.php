@@ -71,7 +71,7 @@
                 </div>
 
                 <!-- Stats Grid -->
-                <div class="grid grid-cols-2 sm:grid-cols-4 gap-6">
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-6">
                     <div class="bg-white p-6 rounded-3xl border border-slate-100 shadow-sm text-center">
                         <div class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1 text-center">Stok Unit</div>
                         <div class="text-3xl font-black text-indigo-600">{{ $book->stock }}</div>
@@ -84,10 +84,7 @@
                         <div class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1 text-center">ISBN</div>
                         <div class="text-[11px] font-black text-slate-800">{{ $book->isbn ?? '-' }}</div>
                     </div>
-                    <div class="bg-white p-6 rounded-3xl border border-slate-100 shadow-sm text-center">
-                        <div class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1 text-center">ID Buku</div>
-                        <div class="text-3xl font-black text-slate-400">#{{ $book->id }}</div>
-                    </div>
+
                 </div>
 
                 <!-- Meta Details & Description -->

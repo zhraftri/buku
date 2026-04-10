@@ -19,13 +19,13 @@
         <div class="bg-white rounded-3xl border border-slate-100 shadow-sm overflow-hidden">
             <form action="{{ route('admin.loans.store') }}" method="POST" class="p-8 space-y-6">
                 @csrf
-                
+
                 <!-- Siswa Selection -->
                 <div class="space-y-2">
                     <label for="user_id" class="text-sm font-black text-slate-400 uppercase tracking-widest">Pilih Siswa</label>
                     <div class="relative group">
                         <select name="user_id" id="user_id" required class="w-full bg-slate-50 border-none rounded-2xl px-5 py-4 focus:ring-2 focus:ring-indigo-500 transition-all font-bold text-slate-700 appearance-none">
-                            <option value="" disabled selected>Pilih nama siswa...</option>
+                            <option value="" disabled {{ !$selectedBookId ? 'selected' : '' }}>Pilih nama siswa...</option>
                             @foreach($students as $student)
                                 <option value="{{ $student->id }}">{{ $student->name }} ({{ $student->nisn ?? 'No NISN' }})</option>
                             @endforeach
@@ -41,9 +41,9 @@
                     <label for="book_id" class="text-sm font-black text-slate-400 uppercase tracking-widest">Pilih Buku</label>
                     <div class="relative group">
                         <select name="book_id" id="book_id" required class="w-full bg-slate-50 border-none rounded-2xl px-5 py-4 focus:ring-2 focus:ring-indigo-500 transition-all font-bold text-slate-700 appearance-none">
-                            <option value="" disabled selected>Pilih judul buku...</option>
+                            <option value="" disabled {{ !$selectedBookId ? 'selected' : '' }}>Pilih judul buku...</option>
                             @foreach($books as $book)
-                                <option value="{{ $book->id }}">{{ $book->title }} (Stok: {{ $book->stock }})</option>
+                                <option value="{{ $book->id }}" {{ $selectedBookId == $book->id ? 'selected' : '' }}>{{ $book->title }} (Stok: {{ $book->stock }})</option>
                             @endforeach
                         </select>
                         <div class="absolute right-5 top-1/2 -translate-y-1/2 pointer-events-none text-slate-400 group-hover:text-indigo-500 transition-colors">
@@ -60,7 +60,7 @@
                     </div>
                     <div class="space-y-2">
                         <label for="due_date" class="text-sm font-black text-slate-400 uppercase tracking-widest">Tanggal Kembali</label>
-                        <input type="date" name="due_date" id="due_date" required value="{{ date('Y-m-d', strtotime('+7 days')) }}" class="w-full bg-slate-50 border-none rounded-2xl px-5 py-4 focus:ring-2 focus:ring-indigo-500 transition-all font-bold text-slate-700">
+                        <input type="date" name="due_date" id="due_date" required value="{{ date('Y-m-d', strtotime('+10 days')) }}" class="w-full bg-slate-50 border-none rounded-2xl px-5 py-4 focus:ring-2 focus:ring-indigo-500 transition-all font-bold text-slate-700">
                     </div>
                 </div>
 

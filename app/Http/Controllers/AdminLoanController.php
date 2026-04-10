@@ -25,11 +25,12 @@ class AdminLoanController extends Controller
         return view('admin.loans.index', compact('loans', 'status'));
     }
 
-    public function create()
+    public function create(Request $request)
     {
         $students = User::where('role', 'siswa')->orderBy('name')->get();
         $books = Book::where('stock', '>', 0)->orderBy('title')->get();
-        return view('admin.loans.create', compact('students', 'books'));
+        $selectedBookId = $request->get('book_id');
+        return view('admin.loans.create', compact('students', 'books', 'selectedBookId'));
     }
 
     public function store(Request $request)

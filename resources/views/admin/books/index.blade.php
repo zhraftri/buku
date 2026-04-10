@@ -1,6 +1,6 @@
 <x-app-layout>
     <div class="px-4 sm:px-6 lg:px-8 py-10 w-full max-w-7xl mx-auto space-y-8">
-        
+
         <!-- Header Section -->
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div>
@@ -14,7 +14,7 @@
         </div>
 
         @if(session('success'))
-            <div x-data="{ show: true }" x-show="show" x-init="setTimeout(() => show = false, 5000)" 
+            <div x-data="{ show: true }" x-show="show" x-init="setTimeout(() => show = false, 5000)"
                  class="flex items-center justify-between p-4 bg-emerald-50 border border-emerald-100 text-emerald-700 rounded-2xl shadow-sm">
                 <div class="flex items-center gap-3">
                     <div class="p-2 bg-emerald-100 rounded-xl">
@@ -38,8 +38,8 @@
                         <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none transition-colors group-focus-within:text-indigo-500">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
                         </div>
-                        <input type="text" name="search" value="{{ request('search') }}" 
-                               class="block w-full pl-11 pr-4 py-4 bg-slate-50 border-2 border-transparent focus:border-indigo-500 focus:bg-white rounded-2xl focus:ring-0 text-sm font-bold text-slate-700 placeholder-slate-400 transition-all shadow-inner" 
+                        <input type="text" name="search" value="{{ request('search') }}"
+                               class="block w-full pl-11 pr-4 py-4 bg-slate-50 border-2 border-transparent focus:border-indigo-500 focus:bg-white rounded-2xl focus:ring-0 text-sm font-bold text-slate-700 placeholder-slate-400 transition-all shadow-inner"
                                placeholder="Judul buku, nama penulis, atau ISBN...">
                     </div>
                 </div>
@@ -48,9 +48,9 @@
                 <div class="w-full md:w-56 space-y-2">
                     <label class="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 ml-1">Kategori</label>
                     <div class="relative">
-                        <select name="category_id" onchange="this.form.submit()" 
+                        <select name="category_id" onchange="this.form.submit()"
                                 class="appearance-none block w-full px-5 py-4 bg-slate-50 border-2 border-transparent focus:border-indigo-500 focus:bg-white rounded-2xl focus:ring-0 text-sm font-bold text-slate-700 transition-all shadow-inner cursor-pointer">
-                            <option value="">Semua Gendre</option>
+                            <option value="">Semua Genre</option>
                             @foreach($categories as $category)
                                 <option value="{{ $category->id }}" {{ request('category_id') == $category->id ? 'selected' : '' }}>
                                     {{ $category->name }}
@@ -67,7 +67,7 @@
                 <div class="w-full md:w-56 space-y-2">
                     <label class="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 ml-1">Ketersediaan</label>
                     <div class="relative">
-                        <select name="availability" onchange="this.form.submit()" 
+                        <select name="availability" onchange="this.form.submit()"
                                 class="appearance-none block w-full px-5 py-4 bg-slate-50 border-2 border-transparent focus:border-indigo-500 focus:bg-white rounded-2xl focus:ring-0 text-sm font-bold text-slate-700 transition-all shadow-inner cursor-pointer">
                             <option value="">Status Stok</option>
                             <option value="available" {{ request('availability') === 'available' ? 'selected' : '' }}>Tersedia</option>
@@ -103,8 +103,8 @@
                     </thead>
                     <tbody class="divide-y divide-slate-50">
                         @forelse($books as $book)
-                        <tr class="hover:bg-slate-50/40 transition-all duration-200 group cursor-pointer" 
-                            onclick="if(!event.target.closest('button') && !event.target.closest('a')) window.location='{{ route('admin.books.show', $book) }}'">
+                        <tr class="hover:bg-slate-50/40 transition-all duration-200 group cursor-pointer"
+                            onclick="if(!event.target.closest('button') && !event.target.closest('a')) window.location='{{ route('book.show', $book->slug) }}'">
                             <td class="px-8 py-7">
                                 <div class="flex items-center gap-7">
                                     <div class="relative w-16 h-24 bg-slate-100 rounded-2xl overflow-hidden border border-slate-100 shrink-0 shadow-sm transition-all duration-300 group-hover:shadow-indigo-100 group-hover:shadow-xl group-hover:-translate-y-1">
@@ -121,13 +121,12 @@
                                             <span class="px-3 py-1 bg-indigo-50 text-indigo-600 font-black text-[9px] uppercase tracking-[0.2em] rounded-lg border border-indigo-100/50">
                                                 {{ $book->category->name ?? 'Uncategorized' }}
                                             </span>
-                                            <span class="text-[9px] font-black text-slate-300 uppercase tracking-widest">UID: #{{ str_pad($book->id, 4, '0', STR_PAD_LEFT) }}</span>
                                         </div>
                                         <div class="text-xl font-black text-slate-800 group-hover:text-indigo-600 transition-colors leading-tight mb-1.5">{{ $book->title }}</div>
                                         <div class="text-[11px] font-bold text-slate-400 uppercase tracking-widest flex items-center gap-2">
-                                            <span class="text-slate-500">Oleh {{ $book->author }}</span>
+                                            <span class="text-slate-500">{{ $book->author }}</span>
                                             <span class="w-1 h-1 rounded-full bg-slate-300"></span>
-                                            <span>ISBN: {{ $book->isbn ?? '-' }}</span>
+                                            <span>{{ $book->isbn ?? '-' }}</span>
                                         </div>
                                     </div>
                                 </div>
