@@ -205,8 +205,8 @@
                                         </div>
                                     </td>
                                     <td class="px-8 py-5 text-center">
-                                        @if($loan->fine > 0)
-                                            <div class="text-xs font-black text-rose-500 bg-rose-50 px-2.5 py-1 rounded-lg border border-rose-100 italic">Rp {{ number_format($loan->fine, 0, ',', '.') }}</div>
+                                        @if($loan->calculated_fine > 0)
+                                            <div class="text-xs font-black text-rose-500 bg-rose-50 px-2.5 py-1 rounded-lg border border-rose-100 italic">Rp {{ number_format($loan->calculated_fine, 0, ',', '.') }}</div>
                                         @else
                                             <div class="text-xs font-bold text-slate-300 italic">Rp 0</div>
                                         @endif

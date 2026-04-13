@@ -74,4 +74,26 @@
             </form>
         </div>
     </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const borrowInput = document.getElementById('borrow_date');
+            const dueInput = document.getElementById('due_date');
+
+            function updateDueDate() {
+                const borrowDate = new Date(borrowInput.value);
+                if (!isNaN(borrowDate.getTime())) {
+                    borrowDate.setDate(borrowDate.getDate() + 10);
+                    
+                    // Format for input[type="date"] is always YYYY-MM-DD
+                    const year = borrowDate.getFullYear();
+                    const month = String(borrowDate.getMonth() + 1).padStart(2, '0');
+                    const day = String(borrowDate.getDate()).padStart(2, '0');
+                    
+                    dueInput.value = `${year}-${month}-${day}`;
+                }
+            }
+
+            borrowInput.addEventListener('change', updateDueDate);
+        });
+    </script>
 </x-app-layout>

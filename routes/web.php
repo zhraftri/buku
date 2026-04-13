@@ -53,6 +53,7 @@ Route::middleware(['auth'])->group(function () {
         Route::post('/loans', [AdminLoanController::class, 'store'])->name('loans.store');
         Route::get('/loans/pending', [AdminLoanController::class, 'index'])->name('loans.pending');
         Route::post('/loans/{loan}/approve', [AdminLoanController::class, 'approve'])->name('loans.approve');
+        Route::post('/loans/{loan}/return', [AdminLoanController::class, 'returnManual'])->name('loans.return');
         Route::post('/loans/{loan}/reject', [AdminLoanController::class, 'reject'])->name('loans.reject');
         Route::post('/loans/{loan}/revert', [AdminLoanController::class, 'revert'])->name('loans.revert');
     });

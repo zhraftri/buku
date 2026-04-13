@@ -67,6 +67,20 @@ class AdminLoanController extends Controller
             return back()->with('error', 'Peminjaman ini tidak dalam status menunggu pengembalian.');
         }
 
+        return $this->processReturn($loan, 'Pengembalian disetujui.');
+    }
+
+    public function returnManual(Loan $loan)
+    {
+        if ($loan->status !== 'borrowed') {
+            return back()->with('error', 'Peminjaman ini tidak sedang aktif.');
+        }
+
+        return $this->processReturn($loan, 'Buku berhasil dikembalikan secara manual.');
+    }
+
+    private function processReturn(Loan $loan, $successMessage)
+    {
         $returnedDate = Carbon::today();
         $dueDate = Carbon::parse($loan->due_date)->startOfDay();
         $lateDays = $returnedDate->gt($dueDate) ? $dueDate->diffInDays($returnedDate) : 0;
@@ -81,8 +95,8 @@ class AdminLoanController extends Controller
         $loan->book()->increment('stock');
 
         $message = $fine > 0
-            ? 'Pengembalian disetujui. Denda Rp ' . number_format($fine, 0, ',', '.') . ' telah dicatat.'
-            : 'Pengembalian disetujui. Buku telah kembali ke stok.';
+            ? $successMessage . ' Denda Rp ' . number_format($fine, 0, ',', '.') . ' telah dicatat.'
+            : $successMessage . ' Buku telah kembali ke stok.';
 
         return back()->with('success', $message);
     }

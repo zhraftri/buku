@@ -63,6 +63,9 @@
                                     <div class="text-left">Status / Tanggal</div>
                                 </th>
                                 <th class="px-6 py-5 whitespace-nowrap">
+                                    <div class="text-center">Denda</div>
+                                </th>
+                                <th class="px-6 py-5 whitespace-nowrap">
                                     <div class="text-center">Aksi</div>
                                 </th>
                             </tr>
@@ -119,6 +122,15 @@
                                         @endif
                                     </div>
                                 </td>
+                                <td class="px-6 py-5 whitespace-nowrap text-center">
+                                    @if($loan->calculated_fine > 0)
+                                        <div class="inline-flex px-3 py-1 bg-rose-50 text-rose-600 font-bold text-xs rounded-xl border border-rose-100">
+                                            Rp {{ number_format($loan->calculated_fine, 0, ',', '.') }}
+                                        </div>
+                                    @else
+                                        <span class="text-slate-300 italic text-xs">Rp 0</span>
+                                    @endif
+                                </td>
                                 <td class="px-6 py-5 whitespace-nowrap">
                                     <div class="flex justify-center items-center space-x-3">
                                         @if($loan->status === 'pending_return')
@@ -142,7 +154,12 @@
                                                 </button>
                                             </form>
                                         @else
-                                            <span class="text-slate-300 text-[10px] font-bold uppercase tracking-widest italic">Belum Ada Aksi</span>
+                                            <form action="{{ route('admin.loans.return', $loan) }}" method="POST">
+                                                @csrf
+                                                <button type="submit" class="bg-indigo-500 hover:bg-indigo-600 text-white px-6 py-2.5 rounded-2xl text-xs font-bold transition shadow-sm hover:shadow-md">
+                                                    Selesaikan Pinjaman
+                                                </button>
+                                            </form>
                                         @endif
                                     </div>
                                 </td>
@@ -150,7 +167,7 @@
                             @endforeach
                             @if($loans->isEmpty())
                                 <tr>
-                                    <td colspan="4" class="px-6 py-20 text-center">
+                                    <td colspan="5" class="px-6 py-20 text-center">
                                         <div class="flex flex-col items-center max-w-xs mx-auto">
                                             <div class="w-20 h-20 bg-slate-50 rounded-full flex items-center justify-center mb-4 border border-slate-100">
                                                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-10 h-10 text-slate-300">

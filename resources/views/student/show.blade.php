@@ -7,41 +7,38 @@
 
         <div class="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] items-start">
             <div class="space-y-6">
-                <div class="rounded-[32px] border border-slate-200 bg-white/90 p-8 shadow-sm">
-                    <div class="flex items-center justify-between mb-6">
-                        <span class="text-xs font-black uppercase tracking-widest text-[var(--app-primary)] bg-[var(--app-primary-50)] px-3 py-1 rounded-full border border-indigo-100">
-                            {{ $book->category?->name ?? 'Umum' }}
-                        </span>
-                             <span class="text-xs font-bold {{ ($book->stock ?? 0) > 0 ? 'text-emerald-600' : 'text-rose-600' }}">
-                                ● {{ ($book->stock ?? 0) > 0 ? 'Tersedia (' . $book->stock . ' buku)' : 'Stok Habis' }}
-                            </span>
-                        </div>
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-black uppercase tracking-widest text-[var(--app-primary)] bg-[var(--app-primary-50)] px-3 py-1 rounded-full border border-indigo-100">
+                        {{ $book->category?->name ?? 'Umum' }}
+                    </span>
+                    <span class="text-xs font-bold {{ ($book->stock ?? 0) > 0 ? 'text-emerald-600' : 'text-rose-600' }}">
+                        {{ ($book->stock ?? 0) > 0 ? 'Tersedia (' . $book->stock . ' buku)' : 'Stok Habis' }}
+                    </span>
+                </div>
 
-                    <div class="flex justify-center">
-                        <div class="group">
-                            <div class="book-wrapper mx-auto w-[220px] h-[320px] sm:w-[260px] sm:h-[380px] lg:w-[300px] lg:h-[430px]">
-                                <div class="book-3d relative w-full h-full rounded-l-[4px] rounded-r-2xl shadow-2xl">
-                                    <div class="book-back"></div>
-                                    <div class="book-pages"></div>
-                                    <div class="absolute inset-0 rounded-l-[4px] rounded-r-2xl overflow-hidden z-10 bg-slate-200">
-                                        @if ($book->cover)
-                                            <img src="{{ $book->cover }}" class="w-full h-full object-cover" alt="{{ $book->title }}">
-                                        @else
-                                            <div class="w-full h-full flex items-center justify-center p-6 bg-gradient-to-br from-slate-700 to-slate-900 border-l-[4px] border-white/20">
-                                                <p class="text-white text-center font-bold text-sm leading-tight">{{ $book->title }}</p>
-                                            </div>
-                                        @endif
-                                        <div class="absolute inset-y-0 left-0 w-8 bg-gradient-to-r from-black/50 via-black/15 to-transparent pointer-events-none"></div>
-                                        <div class="absolute inset-y-0 left-0 w-[2px] bg-gradient-to-b from-white/50 via-white/30 to-white/10 pointer-events-none"></div>
-                                        <div class="absolute inset-y-0 left-[4px] w-[2px] bg-black/20 pointer-events-none"></div>
-                                        <div class="absolute inset-y-0 left-[6px] w-[8px] bg-gradient-to-r from-black/10 to-transparent pointer-events-none"></div>
-                                        <div class="absolute inset-0 bg-gradient-to-br from-white/15 via-white/5 to-transparent pointer-events-none"></div>
-                                    </div>
+                <div class="flex justify-center py-4">
+                    <div class="group">
+                        <div class="book-wrapper mx-auto w-[220px] h-[320px] sm:w-[260px] sm:h-[380px] lg:w-[300px] lg:h-[430px]">
+                            <div class="book-3d relative w-full h-full rounded-l-[4px] rounded-r-2xl shadow-2xl">
+                                <div class="book-back"></div>
+                                <div class="book-pages"></div>
+                                <div class="absolute inset-0 rounded-l-[4px] rounded-r-2xl overflow-hidden z-10 bg-slate-200">
+                                    @if ($book->cover)
+                                        <img src="{{ $book->cover }}" class="w-full h-full object-cover" alt="{{ $book->title }}">
+                                    @else
+                                        <div class="w-full h-full flex items-center justify-center p-6 bg-gradient-to-br from-slate-700 to-slate-900 border-l-[4px] border-white/20">
+                                            <p class="text-white text-center font-bold text-sm leading-tight">{{ $book->title }}</p>
+                                        </div>
+                                    @endif
+                                    <div class="absolute inset-y-0 left-0 w-8 bg-gradient-to-r from-black/50 via-black/15 to-transparent pointer-events-none"></div>
+                                    <div class="absolute inset-y-0 left-0 w-[2px] bg-gradient-to-b from-white/50 via-white/30 to-white/10 pointer-events-none"></div>
+                                    <div class="absolute inset-y-0 left-[4px] w-[2px] bg-black/20 pointer-events-none"></div>
+                                    <div class="absolute inset-y-0 left-[6px] w-[8px] bg-gradient-to-r from-black/10 to-transparent pointer-events-none"></div>
+                                    <div class="absolute inset-0 bg-gradient-to-br from-white/15 via-white/5 to-transparent pointer-events-none"></div>
                                 </div>
                             </div>
                         </div>
                     </div>
-
                 </div>
             </div>
 
